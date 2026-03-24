@@ -65,4 +65,18 @@ public class Matriz {
         ret += "]\n";
         return ret;
     }
+public static Matriz traspuesta(Matriz a) {
+    int filas = a.getDimension().height;
+    int columnas = a.getDimension().width;
+
+    Matriz resultado = new Matriz(columnas, filas, false);
+
+    for (int i = 0; i < columnas; i++) {
+        for (int j = 0; j < filas; j++) {
+            resultado.datos[j][i] = a.datos[i][j];
+        }
+    }
+
+    return resultado;
+}
 }
