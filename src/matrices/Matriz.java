@@ -65,4 +65,30 @@ public class Matriz {
         ret += "]\n";
         return ret;
     }
+
+
+public static Matriz multiplicarDosMatrices(Matriz a, Matriz b) throws DimensionesIncompatibles {
+    int filasA = a.getDimension().height;
+    int columnasA = a.getDimension().width;
+    int filasB = b.getDimension().height;
+    int columnasB = b.getDimension().width;
+
+    if (columnasA != filasB) {
+        throw new DimensionesIncompatibles("La multiplicación requiere que las columnas de la primera matriz coincidan con las filas de la segunda");
+    }
+
+    Matriz resultado = new Matriz(filasA, columnasB, false);
+
+    for (int i = 0; i < columnasB; i++) {
+        for (int j = 0; j < filasA; j++) {
+            int suma = 0;
+            for (int k = 0; k < columnasA; k++) {
+                suma += a.datos[k][j] * b.datos[i][k];
+            }
+            resultado.datos[i][j] = suma;
+        }
+    }
+
+    return resultado;
+ }
 }
